@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pawan Kumar Gangwar | Owner &amp; CEO of KUHU GROUP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        color-scheme: dark;
+        --g: #c9a45c;
+        --m: #b9b4a8;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+      }
+
+      body {
+        background: #080808;
+        color: #f4f1ea;
+        font: 16px/1.7 Inter,system-ui,sans-serif;
+      }
+
+      h1,h2,h3 {
+        font-family: 'Cormorant Garamond',Georgia,serif;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+
+      h1 {
+        font-size: clamp(3.4rem,9vw,7rem);
+        line-height: 1;
+      }
+
+      h2 {
+        font-size: clamp(2.2rem,5vw,3.6rem);
+        margin-bottom: 2rem;
+      }
+
+      h2 i,em {
+        color: var(--g);
+      }
+
+      h3 {
+        font-size: 1.5rem;
+      }
+
+      p,small {
+        color: var(--m);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      section {
+        padding: 6rem 7%;
+      }
+
+      a:focus-visible,input:focus-visible+label {
+        outline: 2px solid var(--g);
+        outline-offset: 3px;
+      }
+
+      header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 7%;
+        background: #080808e6;
+        border-bottom: 1px solid #c9a45c33;
+      }
+
+      header>a {
+        font: 600 1.5rem 'Cormorant Garamond',serif;
+      }
+
+      nav {
+        display: flex;
+        gap: 1.6rem;
+      }
+
+      nav a:hover {
+        color: var(--g);
+      }
+
+      #m,.burger {
+        display: none;
+      }
+
+      .btn {
+        display: inline-block;
+        border: 1px solid var(--g);
+        padding: .75rem 1.5rem;
+        border-radius: 40px;
+        margin: .5rem .5rem 0 0;
+        transition: .3s;
+      }
+
+      .btn:hover,.btn.gold {
+        background: var(--g);
+        color: #080808;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        padding-top: 8rem;
+      }
+
+      .hero>div {
+        animation: up 1s 2s both;
+      }
+
+      .hero>img {
+        width: 100%;
+        max-height: 80vh;
+        border-radius: 220px 220px 12px 12px;
+        border: 1px solid var(--g);
+        animation: up 1.2s 2.2s both;
+      }
+
+      .hero p {
+        max-width: 34rem;
+        margin: 1rem 0;
+      }
+
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 3.5rem;
+      }
+
+      .two img {
+        border-radius: 12px;
+        width: 100%;
+      }
+
+      .two p {
+        margin-bottom: 1rem;
+      }
+
+      ol {
+        list-style: none;
+      }
+
+      li {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        margin-bottom: 3rem;
+      }
+
+      li img {
+        aspect-ratio: 16/10;
+        width: 100%;
+        border-radius: 12px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+        gap: 1.4rem;
+      }
+
+      .card {
+        background: #121211;
+        border: 1px solid #c9a45c2e;
+        border-radius: 14px;
+        padding: 1.3rem;
+        transition: transform .35s,border-color .35s;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: var(--g);
+      }
+
+      blockquote {
+        padding: 6rem 10%;
+        text-align: center;
+        font: italic clamp(1.8rem,4vw,3rem)/1.3 'Cormorant Garamond',serif;
+      }
+
+      .slider {
+        display: flex;
+        gap: 1.4rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: .6rem 0 1.5rem;
+      }
+
+      .slider .card {
+        flex: 0 0 min(360px,85%);
+        scroll-snap-align: start;
+      }
+
+      .card img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+      }
+
+      .slider small {
+        display: block;
+      }
+
+      #media input {
+        position: absolute;
+        opacity: 0;
+      }
+
+      #media label {
+        display: inline-block;
+        cursor: pointer;
+        border: 1px solid #c9a45c66;
+        border-radius: 30px;
+        padding: .35rem 1rem;
+        margin: 0 .4rem .6rem 0;
+      }
+
+      #media input:checked+label {
+        background: var(--g);
+        color: #080808;
+      }
+
+      #media .grid {
+        margin-top: 1.5rem;
+      }
+
+      .th {
+        position: relative;
+      }
+
+      .th i {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: #000a;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+      }
+
+      .gal {
+        columns: 3 240px;
+        column-gap: 1rem;
+      }
+
+      figure {
+        break-inside: avoid;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+
+      figure img {
+        width: 100%;
+        transition: transform .7s;
+      }
+
+      figure:hover img {
+        transform: scale(1.07);
+      }
+
+      figcaption {
+        padding: .6rem;
+        color: var(--m);
+      }
+
+      .vision {
+        min-height: 75vh;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        background: linear-gradient(#080808aa,#080808dd),url('https://cdn.ploy.ai/31b6a71d-13f6-4df8-9044-21622c985141/user/ai-vision-terai-dawn-261230070932.webp') center/cover;
+      }
+
+      .contact {
+        text-align: center;
+      }
+
+      footer {
+        padding: 3rem 7%;
+        text-align: center;
+        border-top: 1px solid #c9a45c33;
+      }
+
+      .wa {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 9;
+        background: #25d366;
+        color: #062b14;
+        padding: .7rem 1.1rem;
+        border-radius: 40px;
+        font-weight: 600;
+      }
+
+      #skip {
+        display: none;
+      }
+
+      .intro {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: #080808;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        cursor: pointer;
+        animation: out .6s 2s forwards;
+      }
+
+      .intro b {
+        font: 600 clamp(2.5rem,8vw,5rem) 'Cormorant Garamond',serif;
+        animation: up 1s both;
+      }
+
+      #skip:checked+.intro {
+        display: none;
+      }
+
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(35px);
+        }
+      }
+
+      @keyframes out {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      @supports (animation-timeline:view()) {
+        .rv,h2 {
+          animation: up linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 55%;
+        }
+      }
+
+      @media (max-width:850px) {
+        .burger {
+          display: block;
+          font-size: 1.6rem;
+          cursor: pointer;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: #080808;
+          flex-direction: column;
+          padding: 1.5rem 7%;
+        }
+        #m:checked~nav {
+          display: flex;
+        }
+        .hero,.two,li {
+          grid-template-columns: 1fr;
+        }
+        li {
+          gap: 1rem;
+        }
+        section {
+          padding: 4.5rem 6%;
+        }
+      }
+
+      @media (prefers-reduced-motion:reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .intro {
+          display: none;
+        }
+      }
+
+      #media:has(#f0:checked) .vid:not(.c0) {
+        display: none;
+      }
+
+      #media:has(#f1:checked) .vid:not(.c1) {
+        display: none;
+      }
+
+      #media:has(#f2:checked) .vid:not(.c2) {
+        display: none;
+      }
+
+      #media:has(#f3:checked) .vid:not(.c3) {
+        display: none;
+      }
+
+      #media:has(#f4:checked) .vid:not(.c4) {
+        display: none;
+      }
+
+      #media:has(#f5:checked) .vid:not(.c5) {
+        display: none;
+      }
+
+      :root {
+        --g: #d3b477;
+        --m: #c1bcb2;
+      }
+
+      body {
+        overflow-x: hidden;
+        background: radial-gradient(ellipse at 85% 8%,#272015 0%,#080808 40%);
+        background-attachment: fixed;
+      }
+
+      header {
+        backdrop-filter: blur(18px);
+      }
+
+      section {
+        max-width: 1600px;
+        margin: auto;
+      }
+
+      h1 {
+        font-size: clamp(3rem,6.5vw,7rem);
+      }
+
+      .hero {
+        position: relative;
+      }
+
+      .hero>div,.hero>img {
+        animation-delay: .15s;
+      }
+
+      .hero>div>p:first-child {
+        font-size: .72rem;
+        letter-spacing: .2em;
+        color: var(--g);
+      }
+
+      .hero>img {
+        box-shadow: 0 25px 90px #0008;
+        aspect-ratio: 4/5;
+        object-position: center top;
+      }
+
+      .hero h3 {
+        margin-top: 1.4rem;
+      }
+
+      .btn {
+        font-size: .88rem;
+      }
+
+      .two {
+        align-items: center;
+      }
+
+      .card {
+        overflow: hidden;
+      }
+
+      .card img {
+        transition: transform .6s;
+      }
+
+      .card:hover img {
+        transform: scale(1.035);
+      }
+
+      #journey li {
+        position: relative;
+        border-bottom: 1px solid #d3b47722;
+        padding-bottom: 2rem;
+      }
+
+      #journey li:nth-child(even) img {
+        order: 2;
+      }
+
+      #journey li>span {
+        display: none;
+      }
+
+      #journey li:has(>span) {
+        grid-template-columns: 1fr;
+      }
+
+      #journey em {
+        letter-spacing: .15em;
+      }
+
+      .slider-controls {
+        display: flex;
+        justify-content: flex-end;
+        gap: .6rem;
+      }
+
+      .slider-controls button {
+        border: 1px solid var(--g);
+        background: transparent;
+        color: var(--g);
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      .slider-controls button:hover {
+        background: var(--g);
+        color: #080808;
+      }
+
+      .slider {
+        scroll-behavior: smooth;
+      }
+
+      .vision {
+        max-width: none;
+        background-attachment: scroll;
+      }
+
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--g);
+        width: 0;
+        z-index: 40;
+      }
+
+      .intro {
+        animation-delay: 1.1s;
+      }
+
+      .intro b {
+        animation-duration: .7s;
+      }
+
+      .js .rv,.js main h2 {
+        animation: none;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity .75s ease,transform .75s ease;
+      }
+
+      .js .rv.visible,.js main h2.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      .image-missing {
+        background: #211d16;
+        min-height: 120px;
+      }
+
+      .wa {
+        background: #d3b477;
+        color: #080808;
+      }
+
+      .wa:hover {
+        background: #f4e1b7;
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--g);
+        outline-offset: 4px;
+      }
+
+      nav a.active {
+        color: var(--g);
+      }
+
+      @media (max-width:850px) {
+        .hero {
+          padding-top: 7rem;
+          min-height: auto;
+        }
+        .hero>img {
+          max-height: 65vh;
+          max-width: 480px;
+          margin: auto;
+        }
+        #journey li:nth-child(even) img {
+          order: 0;
+        }
+        .grid {
+          grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr));
+        }
+        header>a {
+          font-size: 1.25rem;
+        }
+        .vision {
+          min-height: 55vh;
+        }
+        .wa {
+          font-size: .8rem;
+        }
+      }
+
+      @media (prefers-reduced-motion:reduce) {
+        .js .rv,.js main h2 {
+          opacity: 1;
+          transform: none;
+        }
+        .slider {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true">
+    </div>
+    <input type="checkbox" id="skip">
+    <label for="skip" class="intro"><b>Pawan Kumar Gangwar</b>
+    <p>Building Trust. Creating Futures.</p>
+    <small>Tap to skip</small></label>
+    <header>
+      <a href="#home">Pawan Kumar Gangwar</a>
+      <input type="checkbox" id="m">
+      <label class="burger" for="m" aria-label="Menu">☰</label>
+      <nav>
+        <a href="#about">About</a><a href="#journey">Journey</a><a href="#kuhu">KUHU Group</a><a href="#projects">Projects</a><a href="#media">Media</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div>
+          <p>ENTREPRENEUR · BUSINESS LEADER · REAL ESTATE</p>
+          <h1>Pawan Kumar<br><em>Gangwar</em></h1>
+          <h3>Owner &amp; CEO, KUHU GROUP</h3>
+          <p>A real estate entrepreneur based in Rudrapur, Uttarakhand, leading KUHU GROUP with a commitment to transparency, thoughtful development and lasting customer relationships.</p>
+          <a class="btn gold" href="#journey">Discover the journey</a><a class="btn" href="#contact">Discuss a partnership</a>
+        </div>
+        <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/c584e201-pawan-kumar-portrait.webp" alt="Pawan Kumar Gangwar" fetchpriority="high">
+      </section>
+      <section class="two" id="about">
+        <div class="rv">
+          <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/30974139-pawan-kumar-office.webp" alt="Pawan Kumar Gangwar at his office desk" loading="lazy">
+        </div>
+        <div>
+          <h2>The man behind <i>the vision</i></h2>
+          <p>Pawan Kumar Gangwar is a real estate entrepreneur based in Rudrapur, Uttarakhand, and the Owner and CEO of KUHU GROUP. He comes from a village in Bareilly district, where early life was close to farming, and he brings that respect for land to the way he develops it.</p>
+          <p>Through KUHU GROUP he leads residential, commercial and township projects in and around Rudrapur. The work begins with planning: roads, drainage, green space and the paperwork a buyer will ask about. The aim is that customers understand what they are buying before they commit.</p>
+          <p>He puts the same care into building a team that supports people from the first site visit to possession. He also speaks about property, business and personal growth in podcasts and interviews on the KUHU GROUP channel.</p>
+          <p>His long-term aim is steady: well-planned communities where local families and businesses can put down roots, and a company known for keeping its word.</p>
+          <a class="btn" href="https://in.linkedin.com/in/pawan-kumar-2a4b77324">View LinkedIn profile</a>
+        </div>
+      </section>
+      <section id="journey">
+        <h2>From humble beginnings to <i>building a vision</i></h2>
+        <ol>
+          <li class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/ed3dd427-journey-village-fields.webp" alt="Salar Nangla" loading="lazy">
+            <div>
+              <em>01</em>
+              <h3>Salar Nangla</h3>
+              <p>The story begins in Salar Nangla, a village in Bareilly district, Uttar Pradesh.</p>
+              <small>Illustrative image</small>
+            </div>
+          </li>
+          <li class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/b18ccf45-journey-ploughed-soil.webp" alt="Close to the soil" loading="lazy">
+            <div>
+              <em>02</em>
+              <h3>Close to the soil</h3>
+              <p>His early years were shaped by farming: by seasons, by soil, and by the daily work both of them ask for.</p>
+              <small>Illustrative image</small>
+            </div>
+          </li>
+          <li class="rv">
+            <span></span>
+            <div>
+              <em>03</em>
+              <h3>Hard work and discipline</h3>
+              <p>Farm life teaches plainly. You turn up every day, you finish what you start, and results come in their own time.</p>
+            </div>
+          </li>
+          <li class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/79176d0d-journey-road-to-rudrapur.webp" alt="The move to Rudrapur" loading="lazy">
+            <div>
+              <em>04</em>
+              <h3>The move to Rudrapur</h3>
+              <p>He left the village for Rudrapur in Uttarakhand to build a life of his own.</p>
+              <small>Illustrative image</small>
+            </div>
+          </li>
+          <li class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/7416cd54-journey-night-desk.webp" alt="Setbacks along the way" loading="lazy">
+            <div>
+              <em>05</em>
+              <h3>Setbacks along the way</h3>
+              <p>The early road brought personal and professional challenges. He worked through them, and they still shape how he leads.</p>
+              <small>Illustrative image</small>
+            </div>
+          </li>
+          <li class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/46ec7877-journey-survey-lines.webp" alt="Into real estate" loading="lazy">
+            <div>
+              <em>06</em>
+              <h3>Into real estate</h3>
+              <p>Property brought him back to something he already understood: land, and what it means to the people who own it.</p>
+              <small>Illustrative image</small>
+            </div>
+          </li>
+          <li class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/f5d4ec72-photo-office-logo-wall.webp" alt="Building KUHU GROUP" loading="lazy">
+            <div>
+              <em>07</em>
+              <h3>Building KUHU GROUP</h3>
+              <p>He built KUHU GROUP to offer homes, plots and commercial spaces with clear dealings and support at every step.</p>
+            </div>
+          </li>
+          <li class="rv">
+            <span></span>
+            <div>
+              <em>08</em>
+              <h3>The vision ahead</h3>
+              <p>Planned communities around Rudrapur, and lasting relationships with the families and businesses who settle in them.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>Principles that <i>guide my leadership</i></h2>
+        <div class="grid">
+          <div class="card rv">
+            <em>01</em>
+            <h3>Trust &amp; Transparency</h3>
+            <p>Clear papers, clear prices and straight answers before anyone signs.</p>
+          </div>
+          <div class="card rv">
+            <em>02</em>
+            <h3>Vision &amp; Innovation</h3>
+            <p>Plan for how a neighbourhood will live in ten years, then use better tools to get there.</p>
+          </div>
+          <div class="card rv">
+            <em>03</em>
+            <h3>Commitment to Excellence</h3>
+            <p>Roads, drains and lights get the same attention as the entrance gate.</p>
+          </div>
+          <div class="card rv">
+            <em>04</em>
+            <h3>People &amp; Partnerships</h3>
+            <p>Customers, team and partners should all be glad they worked with us.</p>
+          </div>
+        </div>
+      </section>
+      <blockquote class="rv">
+        Building trust. <em>Creating futures.</em>
+      </blockquote>
+      <section class="two" id="kuhu">
+        <div>
+          <h2>Building the future with <i>KUHU GROUP</i></h2>
+          <p>KUHU GROUP is a real estate company based in Rudrapur, Uttarakhand. It develops residential, commercial and township projects and helps buyers with documents, home loans and the steps from enquiry to possession.</p>
+          <p>Residential and commercial properties, residential plots, township development, property consultation, investment opportunities, sales and marketing.</p>
+          <a class="btn gold" href="https://www.kuhugroup.com/">Explore KUHU GROUP</a>
+        </div>
+        <div class="rv">
+          <img src="https://cdn.ploy.ai/31b6a71d-13f6-4df8-9044-21622c985141/user/303b5c05-photo-office-reception.webp" alt="KUHU GROUP office reception" loading="lazy">
+        </div>
+      </section>
+      <section id="projects">
+        <h2>Selected <i>business portfolio</i></h2>
+        <p>A selection of KUHU GROUP developments. Explore the portfolio using the arrows or swipe.</p>
+        <div class="slider-controls">
+          <button type="button" data-slide="-1" aria-label="Previous development">←</button><button type="button" data-slide="1" aria-label="Next development">→</button>
+        </div>
+        <div class="slider" tabindex="0" aria-label="Selected developments">
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/c6df97dc-project-prabal-town.webp" alt="PRABAL TOWN, artist impression" loading="lazy">
+            <h3>PRABAL TOWN</h3>
+            <p><b>Sidcul Road, near Ban Shakti Mandir, Rudrapur</b></p>
+            <p>Commercial and warehouse plots planned with RCC roads, street lights and a green park.</p>
+            <small>Commercial · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/praval-town-colony">Explore development</a>
+          </article>
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/5886264b-project-krishna-green-colony.webp" alt="Krishna Green Colony, artist impression" loading="lazy">
+            <h3>Krishna Green Colony</h3>
+            <p><b>Gangapur Road, Rudrapur</b></p>
+            <p>Residential plots with RCC roads, street lighting and shared green space.</p>
+            <small>Residential · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/krishna-green-colony-2">Explore development</a>
+          </article>
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/74c2b4c8-project-indian-vatika-colony.webp" alt="Indian Vatika Colony, artist impression" loading="lazy">
+            <h3>Indian Vatika Colony</h3>
+            <p><b>Shimla Pistor Road, Rudrapur</b></p>
+            <p>A residential colony opposite Krishna Green, with RCC roads, street lights and a park.</p>
+            <small>Residential · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/indian-vatika-colony">Explore development</a>
+          </article>
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/406576a0-project-singh-vatika-colony.webp" alt="Singh Vatika Colony, artist impression" loading="lazy">
+            <h3>Singh Vatika Colony</h3>
+            <p><b>Near Blue Ocean Water Park, Rudrapur</b></p>
+            <p>A boundary-walled colony with RCC roads, drainage, CCTV and street lighting.</p>
+            <small>Residential · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/singh-vatika-colony">Explore development</a>
+          </article>
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/caa7bcf1-project-rama-vihar-colony.webp" alt="Rama Vihar Colony, artist impression" loading="lazy">
+            <h3>Rama Vihar Colony</h3>
+            <p><b>Gangapur Road, Rudrapur</b></p>
+            <p>Residential plots inside a boundary wall, with internal roads, drainage and a green park.</p>
+            <small>Residential · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/rama-vihar-colony">Explore development</a>
+          </article>
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/850be849-project-village-township-colony.webp" alt="Village Township Colony, artist impression" loading="lazy">
+            <h3>Village Township Colony</h3>
+            <p><b>Lalpur Maharajpur, near Rudrapur</b></p>
+            <p>A township of compact residential plots with RCC roads, street lights and park space.</p>
+            <small>Residential · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/village-township-colony">Explore development</a>
+          </article>
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/31d4bdb2-project-narayanpur-colony.webp" alt="Narayanpur Colony, artist impression" loading="lazy">
+            <h3>Narayanpur Colony</h3>
+            <p><b>Gangapur Road, near Narayanpur Chowk, Rudrapur</b></p>
+            <p>A commercial colony with a wide entry road, underground drainage, CCTV and street lights.</p>
+            <small>Commercial · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/narayanpur-colony">Explore development</a>
+          </article>
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/e476ffac-project-nature-valley-colony.webp" alt="Nature Valley Colony, artist impression" loading="lazy">
+            <h3>Nature Valley Colony</h3>
+            <p><b>Rudrapur, Uttarakhand</b></p>
+            <p>Plots inside a boundary-walled colony with internal roads, street lights and a green park.</p>
+            <small>Residential · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/nature-valley-colony">Explore development</a>
+          </article>
+          <article class="card">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/4c2de9bc-project-dhanush-vatika-colony.webp" alt="Dhanush Vatika Colony, artist impression" loading="lazy">
+            <h3>Dhanush Vatika Colony</h3>
+            <p><b>Gangapur Road, Rudrapur</b></p>
+            <p>A gated colony with RCC roads, underground drainage, street lighting and a park.</p>
+            <small>Residential · Artist's impression</small><a class="btn" href="https://www.kuhugroup.com/projects/dhanush-vatika-colony">Explore development</a>
+          </article>
+        </div>
+      </section>
+      <section id="media">
+        <h2>Media &amp; <i>public engagements</i></h2>
+        <input type="radio" name="f" id="fa" checked>
+        <label for="fa">All</label>
+        <input type="radio" name="f" id="f0">
+        <label for="f0">Podcasts</label>
+        <input type="radio" name="f" id="f1">
+        <label for="f1">Interviews</label>
+        <input type="radio" name="f" id="f2">
+        <label for="f2">Leadership Talks</label>
+        <input type="radio" name="f" id="f3">
+        <label for="f3">Real Estate Insights</label>
+        <input type="radio" name="f" id="f4">
+        <label for="f4">Corporate Events</label>
+        <input type="radio" name="f" id="f5">
+        <label for="f5">Motivational Videos</label>
+        <div class="grid">
+          <a class="card vid c0" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/fcc67e42-video-yjcuyprtzgo.webp" alt="Faith and free will, with Dharm Sutra Podcast" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Faith and free will, with Dharm Sutra Podcast</h3>
+          <small>Podcasts</small></a><a class="card vid c3" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/2b8dfccb-video-9httva6gtfy.webp" alt="Real estate, explained from A to Z" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Real estate, explained from A to Z</h3>
+          <small>Real Estate Insights</small></a><a class="card vid c3" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/04eea0b1-video-dmztgi-bgzq.webp" alt="Ten things to know before you buy property" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Ten things to know before you buy property</h3>
+          <small>Real Estate Insights</small></a><a class="card vid c0" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/cc864320-video-kpxvmhdv6x4.webp" alt="Hard work, value and scale" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Hard work, value and scale</h3>
+          <small>Podcasts</small></a><a class="card vid c3" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/533d02f7-video-zc6rjsomcmm.webp" alt="How to avoid property fraud" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>How to avoid property fraud</h3>
+          <small>Real Estate Insights</small></a><a class="card vid c2" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/dd905418-video-b0rd9shgugo.webp" alt="How to start a business" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>How to start a business</h3>
+          <small>Leadership Talks</small></a><a class="card vid c2" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/3cad912e-video-cuy-yyonlyc.webp" alt="Calculated risk for Indian founders" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Calculated risk for Indian founders</h3>
+          <small>Leadership Talks</small></a><a class="card vid c2" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/9d567f26-video-x5vgwbqdud4.webp" alt="Pawan Kumar Gangwar at the KUHU GROUP office" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Pawan Kumar Gangwar at the KUHU GROUP office</h3>
+          <small>Leadership Talks</small></a><a class="card vid c4" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/4f63aff8-video-umtylztorfq.webp" alt="Sheetal Maurya at Grand Connect 2027" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Sheetal Maurya at Grand Connect 2027</h3>
+          <small>Corporate Events</small></a><a class="card vid c1" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/5d6d3e28-video-rl2w4skdmny.webp" alt="Annu Verma, interviewed at Grand Connect 2027" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Annu Verma, interviewed at Grand Connect 2027</h3>
+          <small>Interviews</small></a><a class="card vid c5" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/d76c6a5d-hqdefault.webp" alt="Why money favours the persistent" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>Why money favours the persistent</h3>
+          <small>Motivational Videos</small></a><a class="card vid c5" href="https://www.youtube.com/@Kuhugroup" target="_blank" rel="noopener">
+          <div class="th">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/5e1ffeca-video-is6uoylkmsi.webp" alt="How wealthy people think" loading="lazy">
+            <i>▶</i>
+          </div>
+          <h3>How wealthy people think</h3>
+          <small>Motivational Videos</small></a>
+        </div>
+        <a class="btn" href="https://www.youtube.com/@Kuhugroup">View more on YouTube</a>
+      </section>
+      <section>
+        <h2>Moments <i>that matter</i></h2>
+        <div class="gal">
+          <figure class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/e491be44-photo-kuhu-group-stage.webp" alt="On stage at a KUHU GROUP event" loading="lazy">
+            <figcaption>On stage at a KUHU GROUP event</figcaption>
+          </figure>
+          <figure class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/4fa2b651-photo-grand-connect-2027.webp" alt="Grand Connect 2027" loading="lazy">
+            <figcaption>Grand Connect 2027</figcaption>
+          </figure>
+          <figure class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/f282c5a7-photo-office-building.webp" alt="KUHU GROUP office building, Rudrapur" loading="lazy">
+            <figcaption>KUHU GROUP office building, Rudrapur</figcaption>
+          </figure>
+          <figure class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/a1dd8847-photo-office-meeting.webp" alt="Meeting room" loading="lazy">
+            <figcaption>Meeting room</figcaption>
+          </figure>
+          <figure class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/d9ce2b65-photo-office-hall.webp" alt="Main hall" loading="lazy">
+            <figcaption>Main hall</figcaption>
+          </figure>
+          <figure class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/d3e09ae8-photo-office-front-desks.webp" alt="Front desks" loading="lazy">
+            <figcaption>Front desks</figcaption>
+          </figure>
+          <figure class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/a6784259-photo-finance-desk.webp" alt="Finance desk" loading="lazy">
+            <figcaption>Finance desk</figcaption>
+          </figure>
+          <figure class="rv">
+            <img src="https://storage.googleapis.com/ployai/31b6a71d-13f6-4df8-9044-21622c985141/user/753f63db-photo-office-team-member.webp" alt="A team member at work" loading="lazy">
+            <figcaption>A team member at work</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="vision">
+        <h2>A vision rooted in trust.<br><i>A future built together.</i></h2>
+        <p>The goal is simple to say and slow to earn: places people are proud to live in, sold in a way they are glad to remember.</p>
+        <small>Illustrative image</small>
+      </section>
+      <section class="contact" id="contact">
+        <h2>Let's build <i>something meaningful</i></h2>
+        <p>For strategic partnerships, investment discussions, corporate engagements and media invitations, connect with the KUHU GROUP team.</p>
+        <a class="btn gold" href="tel:+919012111463">Call +91 9012111463</a><a class="btn" href="tel:+919012111462">+91 9012111462</a><a class="btn" href="mailto:info@kuhugroup.com?subject=Investment%20discussion">Email info@kuhugroup.com</a><a class="btn" href="https://wa.me/919012111463">WhatsApp</a>
+        <p><br>Gangapur Road, Near Fulsungi Chowk, Rudrapur, Uttarakhand, India – 263153</p>
+      </section>
+    </main>
+    <footer>
+      <h3>Pawan Kumar Gangwar</h3>
+      <p>Owner &amp; CEO, KUHU GROUP</p>
+      <a class="btn" href="https://in.linkedin.com/in/pawan-kumar-2a4b77324">LinkedIn</a><a class="btn" href="https://www.instagram.com/kuhu.groups/">Instagram</a><a class="btn" href="https://www.youtube.com/@Kuhugroup">YouTube</a>
+      <p><br>© 2026 Pawan Kumar Gangwar. All rights reserved.</p>
+    </footer>
+    <a class="wa" href="https://wa.me/919012111463">WhatsApp</a>
+    <script>
+    (() => {
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if ('IntersectionObserver' in window && !reduced) {
+            const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            } }), { threshold: 0.08 });
+            document.querySelectorAll('.rv, main h2').forEach(el => observer.observe(el));
+            document.documentElement.classList.add('js');
+        }
+        const progress = document.querySelector('.progress');
+        const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%'; };
+        addEventListener('scroll', update, { passive: true });
+        addEventListener('resize', update);
+        update();
+        document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { document.getElementById('m').checked = false; }));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') {
+            document.getElementById('m').checked = false;
+            document.getElementById('skip').checked = true;
+        } });
+        const slider = document.querySelector('.slider');
+        document.querySelectorAll('[data-slide]').forEach(b => b.addEventListener('click', () => slider.scrollBy({ left: Number(b.dataset.slide) * (slider.firstElementChild.offsetWidth + 22), behavior: reduced ? 'auto' : 'smooth' })));
+        document.querySelectorAll('img').forEach(img => { const fail = () => img.classList.add('image-missing'); img.addEventListener('error', fail); if (img.complete && !img.naturalWidth)
+            fail(); });
+    })();
+    
+  </script>
+  </body>
+</html>
